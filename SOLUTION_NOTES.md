@@ -1,0 +1,3 @@
+# Solution Notes
+
+The core challenge is that a single trade involves two countries simultaneously — one exporting, one importing — so a standard join would require querying the trades table twice. Instead, I joined companies to trades on two conditions (seller OR buyer), which brings each trade into the result set twice: once from the seller's perspective and once from the buyer's. CASE WHEN inside SUM then separates the value into the correct column depending on which role the company played. A LEFT JOIN rather than an INNER JOIN ensures that countries with no trading activity still appear in the output with zeros, as required.
